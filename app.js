@@ -284,7 +284,7 @@ function drawPins(t){ // returns true while something is still settling
 /* ---------- viewer ---------- */
 const V=$('#viewer'); let cur, mode='film', size='wide';
 const KIT={id:'kit',kind:'A backpack you can open',url:'field-kit/index.html',framed:true,own:true,note:'A fictional designer and seven fictional projects. Drag to turn the bag.'};
-function view(c,m){cur=c;mode=m;size='wide';$('#v-title').textContent=c.kind;$('#v-tab').href=c.url;$('#v-note').textContent=c.note??'My own concept, not commissioned. The live demo shows the company\'s real name.';show();V.showModal();films.forEach(f=>f[0].sync())}
+function view(c,m){cur=c;mode=m;size='wide';$('#v-title').textContent=c.kind;$('#v-tab').href=c.url;$('#v-note').textContent=c.note??'My independent concept. The live demo shows the company\'s real name.';show();V.showModal();films.forEach(f=>f[0].sync())}
 function show(){
   const b=$('#v-body'); b.className=mode==='live'?size:'';
   $('#v-mode').hidden=!cur.framed; $('#v-size').hidden=mode!=='live'||cur===KIT;

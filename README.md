@@ -9,6 +9,6 @@ A plain HTML, CSS and JavaScript page. There is nothing to install.
 - `assets/` holds the films, pictures and fonts
 - `field-kit/` is the backpack portfolio
 
-The six company redesigns are independent concepts. None of those companies commissioned or approved them. Names, logos and people are covered in the films and pictures, and belong to their owners.
+The six company redesigns are my independent concepts. The brands belong to their owners, so names, logos and people are covered in the films and pictures.
 
 Lenis (MIT), Funnel Display and Reenie Beanie (SIL Open Font License) are included with their licences in `assets/`.
