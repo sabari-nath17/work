@@ -127,6 +127,27 @@ canvas{image-rendering:pixelated;display:block}
 .pause:focus-visible{outline-color:#fff;outline-offset:-6px}
 .thumb{position:absolute;right:4px;top:4px;width:6px;height:16%;background:var(--acc);pointer-events:none}
 .case.side{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr)}
+.parts{background:var(--mist);display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.05fr);gap:36px clamp(24px,3.4vw,56px);align-items:start;padding-block:clamp(48px,8svh,84px)}
+#kit-parts{margin-top:clamp(60px,10svh,100px)}.built:has(#kit-parts){padding-bottom:0}
+.gain h4,.say h5{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+.gain h4{font-size:clamp(26px,2.3vw,38px)}.gain p{margin-top:18px;font-size:20px;line-height:1.45;max-width:30em}
+.gain .fits{font-size:17px;color:var(--mute)}.fits b{color:var(--ink);font-weight:600}
+.tap{font-weight:600;color:var(--acc);margin-bottom:14px}
+.keys{display:flex;flex-wrap:wrap;gap:12px}
+.key{--f:#fff;--t:#111318;position:relative;isolation:isolate;flex:0 1 132px;min-width:104px;min-height:112px;padding:14px 8px 20px;border:0;background:#111318;color:var(--t);clip-path:var(--cut);cursor:pointer;display:grid;justify-items:center;align-content:center;gap:10px;font-size:15px;font-weight:600;line-height:1.1;text-align:center}
+.key::before{content:"";position:absolute;z-index:-1;inset:3px 3px 13px;background:var(--f);clip-path:var(--cut)}
+.key svg,.key .word{width:34px;height:34px;fill:currentColor}.key .word{font-weight:800;font-size:36px;line-height:34px}
+@media(hover:hover){.key:hover{--f:#dfe4f3}}
+.key[aria-pressed=true]{--f:var(--c);--t:var(--o)}
+.key[aria-pressed=true],.key:active{padding-block:23px 11px}.key[aria-pressed=true]::before,.key:active::before{inset:12px 3px 4px}
+.key:focus-visible{outline:4px solid var(--acc);outline-offset:-9px}
+.screen{margin-top:16px;background:#111318;color:#fff;clip-path:var(--cut);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(18px,2.4vw,40px);align-items:center;padding:16px clamp(18px,2vw,32px) 16px 16px}
+.screen canvas{width:100%;height:auto;aspect-ratio:128/72}
+.says{display:grid}.say{grid-area:1/1;visibility:hidden;align-self:center}.say.on{visibility:visible}
+.say h5{font-size:clamp(24px,2vw,34px);color:var(--c)}.say p{margin-top:10px;font-size:18px;line-height:1.42;color:#d5d9e4}
+.say .you{color:#fff;margin-top:16px}.you b{display:block;font-weight:600;color:var(--c);font-size:16px;margin-bottom:2px}
+@media(max-width:900px){.parts{grid-template-columns:minmax(0,1fr)}.gain p{font-size:19px}}
+@media(max-width:640px){.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.key{min-width:0;min-height:104px;font-size:14px;padding-inline:5px}.screen{grid-template-columns:minmax(0,1fr);padding:14px 16px 22px;gap:14px}}
 .sites .head{padding-top:clamp(36px,6svh,64px)}
 .quid{--bg:#0d0b5a;--ink:#ffffff;--acc:#a9adff;--on:#0d0b5a;--mist:#1c1a72;--mute:#c9cbf2;--rule:#3a3890;background:var(--bg);color:var(--ink);padding-top:clamp(44px,8svh,90px)}
 .quid h2{font-size:clamp(48px,min(9.4vw,17svh),200px);margin-left:-.04em;color:var(--acc)}
@@ -303,7 +324,7 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
   <section class="sites" id="sites" data-name="Sites">
     <div class="w head">
       <h2>Six sites, rebuilt</h2>
-      <p>You see the old site first, then mine. Your scroll moves each one, from its first screen to its footer.</p>
+      <p>You see the old site first, then mine. Your scroll moves each one, from its first screen to its footer. Under each is how it helps a business, and what it's built with.</p>
     </div>
     <div id="cases"></div>
   </section>
@@ -341,6 +362,7 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
         <p class="row"><button class="btn" type="button" data-open="kit">Open the backpack</button></p>
       </div>
     </div>
+    <div id="kit-parts"></div>
   </section>
 
   <section class="moving" id="moving" data-name="They move">
