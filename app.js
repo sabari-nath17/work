@@ -211,11 +211,12 @@ function film(src,poster,label,ratio){
 /* the wall of moving posters: only the ones on screen play, and one button stops them all */
 const wall={held:calm}, hold=$('#wall-hold'), M=$('#mover'), mf=$('#m-film'); let mi=0;
 const holdSay=()=>{hold.textContent=wall.held?'Play the posters':'Pause the posters'}; holdSay();
+const early=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;early.unobserve(v);v.poster=v.dataset.poster;if(calm||navigator.connection?.saveData)return;v.preload='auto';v.src=v.dataset.src;v.sync()}),{rootMargin:'0px 0px 2000px'}); // a head start, so they are moving on arrival
 const wallVids=MOVES.map(([id,says,en],i)=>{
-  const v=el('video',{muted:true,loop:true,playsInline:true,preload:'none',width:560,height:700,tabIndex:-1}); v.dataset.src=`assets/moving/${id}.mp4`; v.dataset.poster=`assets/moving/${id}.webp`; v.setAttribute('aria-hidden','true');
+  const v=el('video',{muted:true,loop:true,playsInline:true,preload:'none',width:480,height:600,tabIndex:-1}); v.dataset.src=`assets/moving/${id}.mp4`; v.dataset.poster=`assets/moving/${id}.webp`; v.setAttribute('aria-hidden','true');
   v.sync=()=>v.inView&&!wall.held&&!document.querySelector('dialog[open]')?(v.src||(v.src=v.dataset.src),v.play().catch(e=>{if(e.name==='NotAllowedError'&&!wall.held){wall.held=true;holdSay()}})):v.pause();
   const b=el('button',{type:'button',className:'mv',onclick:()=>openMove(i)},v); b.setAttribute('aria-label',`${says} Open the poster`); 
-  $('#wall').append(el('figure',{},b,el('figcaption',{textContent:en}))); load.observe(v);play.observe(v);films.push([v]); return v});
+  $('#wall').append(el('figure',{},b,el('figcaption',{textContent:en}))); early.observe(v);play.observe(v);films.push([v]); return v});
 hold.onclick=()=>{wall.held=!wall.held;holdSay();wallVids.forEach(v=>v.sync())};
 function openMove(i){mi=(i+MOVES.length)%MOVES.length;const [id,says,en]=MOVES[mi];mf.poster=`assets/moving/${id}.webp`;mf.src=`assets/moving/${id}-l.mp4`;mf.controls=calm;mf.setAttribute('aria-label',`Moving poster: ${en}`);$('#m-title').textContent=says;$('#m-says').textContent=en;if(!M.open){M.showModal();films.forEach(f=>f[0].sync())}if(!calm)mf.play().catch(()=>{mf.controls=true})}
 $('#m-prev').onclick=()=>openMove(mi-1); $('#m-next').onclick=()=>openMove(mi+1);
