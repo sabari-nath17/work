@@ -1,34 +1,28 @@
 /* ---------- content: edit words and links here ---------- */
 const CASES = [
   {id:'eyerov', kind:'Marine robotics', title:'Buyers see it work before they call.',
-   text:'People scroll, and they dive: from the surface, past each machine, into a flooded tunnel. They know what the vehicle does before anyone has to explain it.',
+   text:'A complicated machine is hard to sell in a paragraph. Let buyers watch it do the job.',
    url:'https://6b2c032877502476c595e80f--eyerov-concept-6p4x.netlify.app/', framed:false,
-   gain:'A complicated machine is hard to sell in a paragraph. Let buyers watch it do the job, and your first call is about their project, not about what the thing is.',
    fits:'machine makers, factories, property and tourism'},
   {id:'nucore', kind:'Travel software', title:'One line, and they know what you sell.',
-   text:'The first line says what the software does. Then the pages show it running on a laptop and a phone, so nobody has to imagine it.',
+   text:'When the first line says what you do, the right people stay, and the emails you get are useful ones.',
    url:'https://nucore-concept-sabarinath.vercel.app', framed:true,
-   gain:'People decide fast whether a page is for them. When the first line answers that, the right ones stay and the first email they send you is a useful one.',
-   fits:'software companies, agencies and anything that takes too long to explain'},
+   fits:'software companies, agencies and anything hard to explain'},
   {id:'easecruit', kind:'AI interviews', title:'They try it before they book.',
-   text:'Visitors can play a sample question on the first screen. Then the page follows one candidate, from the application to the final report.',
+   text:'Trying beats reading. People who book a demo already know what they\'re booking.',
    url:'https://concept--easecruit-design-preview.netlify.app/', framed:true,
-   gain:'Trying a thing beats reading about it. People who book a demo already know what they\'re booking, so you spend less time on calls that go nowhere.',
-   fits:'apps, courses, clinics and any service people want to test first'},
+   fits:'apps, courses, clinics and coaching'},
   {id:'retail', kind:'Shop billing', title:'A shopkeeper sees their own day in it.',
-   text:'The page walks through one sale: the bill, the receipt, the stock. The menu is six clear links, so nobody gets lost.',
+   text:'Busy people don\'t read feature lists. Show them their own counter, and they can picture using it.',
    url:'https://retail-daddy-preview.vercel.app/', framed:true,
-   gain:'Busy people don\'t read feature lists. They look for their own problem. Show them that moment at the counter, and they can picture using it tomorrow.',
    fits:'shops, restaurants, salons and booking tools'},
   {id:'raintech', kind:'Custom software', title:'The right client finds the right service.',
-   text:'One sentence says what the company builds. Visitors then filter the services by type and land on the one they came for.',
+   text:'People leave when they can\'t find their service. Here it\'s a tap or two away.',
    url:'https://raintech-software-preview.vercel.app/', framed:true,
-   gain:'If you do many things, people leave when they can\'t find theirs. Here it\'s a tap or two away, so a long list becomes a reason to stay.',
-   fits:'agencies, contractors, hospitals and anyone with a long list of services'},
+   fits:'agencies, contractors, hospitals and clinics'},
   {id:'cydez', kind:'Software studio', title:'People remember who they met.',
-   text:'Solid colour, the founder up front, then the work and the numbers. It feels like meeting the team, not reading a brochure.',
+   text:'Most company sites look alike. The one with a face and a colour is the one people can still name later.',
    url:'https://demo--cydez-concept-e64975.netlify.app', framed:true,
-   gain:'Clients open a few companies side by side, and most of those sites look alike. The one with a face and a colour is the one they can still name later.',
    fits:'studios, consultants, law firms and builders'},
 ];
 /* the startup, near the end: client work comes first */
@@ -40,9 +34,8 @@ const MINE = [
 /* work with no earlier version: same scrolling frame, no "before" */
 const OWN = [
   {id:'personal', kind:'Personal site', title:'My own site, down to the ink.',
-   text:'This one is entirely personal. It is blue ink on pale paper, and the words are drawn in as you scroll. I paid close attention to every detail, the ink most of all.',
+   text:'This one is entirely personal: blue ink on pale paper, drawn in as you scroll. I paid close attention to every detail, the ink most of all. Your site gets the same attention.',
    url:'https://sabari-nath17.github.io', framed:true, own:true, note:'',
-   gain:'This is how far I go when nobody is checking. Your site gets the same attention.',
    fits:'artists, founders and anyone who is the brand'},
 ];
 /* name, what it is, then the palette: background, ink, accent, text on accent, second background */
@@ -126,6 +119,7 @@ const lookAt = c => {const r=c.getBoundingClientRect(),dx=pointer-(r.left+r.widt
 const blinkAt = t => t%4100<130 || (t+900)%6700<110;
 
 /* ---------- nav and the little walker ---------- */
+if(!('popover' in HTMLElement.prototype))document.addEventListener('click',e=>$('#tech').classList.toggle('open',!!e.target.closest('[popovertarget]')&&!$('#tech').classList.contains('open'))); // older browsers
 const nav=$('#nav'), wk=$('#walker'), wg=wk.getContext('2d'), say=$('#walker-say');
 const trail=$('#trail'), NATIVE=!calm&&CSS.supports('animation-timeline:view()'); // the browser can run these two without any script
 let sayW=0, walkX=0, walkDir=0, lastY=scrollY, moved=-1e9, spot='', sayT;
@@ -288,10 +282,6 @@ class Reel{
     return true
   }
 }
-/* ---------- under each site: what it does for a business ---------- */
-const gain=(c,into)=>into.append(el('div',{className:'gain w'},el('h4',{textContent:'How does this help your business?'}),
-  el('div',{},el('p',{textContent:c.gain}),el('p',{className:'fits'},el('b',{textContent:'Works just as well for '}),c.fits+'.'))));
-
 const pins=[];
 const near=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target.reel; r.near=e.isIntersecting; if(r.near){r.go?.();r.load()} else {r.ctl?.abort();if(!r.ready)r.close()}}),{rootMargin:'200% 0px'});
 function pinned(c,i,into){
@@ -309,19 +299,19 @@ function pinned(c,i,into){
   }
   const open=c.framed?el('button',{type:'button',className:'btn',textContent:c.own?'Open the site':'Open the live demo',onclick:()=>view(c,'live')})
     :el('a',{className:'btn',textContent:c.cta||'Open the live demo',href:c.url,target:'_blank',rel:c.own?'noopener':'nofollow noopener noreferrer'});
-  const txt=el('div',{className:'txt'},el('p',{className:'kindof',textContent:c.kind}),el('h3',{textContent:c.title}),el('p',{textContent:c.text}),el('p',{className:'row'},open));
+  const txt=el('div',{className:'txt'},el('p',{className:'kindof',textContent:c.kind}),el('h3',{textContent:c.title}),el('p',{textContent:c.text}),c.fits?el('p',{className:'fits'},el('b',{textContent:'Works just as well for '}),c.fits+'.'):'',el('p',{className:'row'},open));
   const next=el('a',{className:'link skipto',href:c.next?c.next[0]:c.own?'#backpack':i<5?`#site-${i+2}`:'#yours',textContent:c.next?c.next[1]:c.own?'Skip to the backpack':i<5?'Skip to the next site':'Skip ahead'});
   const side=i||c.own||innerWidth<=900, pin=el('div',{className:'pin w'},el('div',{className:'frame'},shot)); (side?txt.lastChild:pin).append(next);
   const art=el('article',{className:side?'case side':'case lead-case',id:c.own?c.id:`site-${i+1}`});
   if(side)pin.prepend(txt); else art.append(el('div',{className:'w'},txt));
-  P.run=el('div',{className:'run'},pin); art.append(P.run); if(c.gain)gain(c,art); into.append(art);
+  P.run=el('div',{className:'run'},pin); art.append(P.run); into.append(art);
   if(calm){Object.assign(v,{hidden:false,controls:true,preload:'none',poster:first.src,src:filmSrc(c.id)});shot.classList.add('still')}
   else{P.run.style.setProperty('--n',c.dist||DIST[c.id]);P.run.reel=P.reel=new Reel(c.id,cv,v);near.observe(P.run);pins.push(P)}
 }
 CASES.forEach((c,i)=>pinned(c,i,$('#cases'))); OWN.forEach((c,i)=>pinned(c,i,$('#own'))); MINE.forEach((c,i)=>pinned(c,i,$('#mine')));
 {const {v,shot,btn}=film(filmSrc('kit'),'assets/after/kit.webp','Backpack portfolio, a tour','3/2');shot.append(btn);$('#kit-film').append(shot);
  v.addEventListener('canplaythrough',()=>document.head.append(el('link',{rel:'prefetch',href:'field-kit/kit.js',as:'script'})),{once:true}); // so the bag opens at once
- gain({gain:'Give people something to turn, open and poke at, and they spend time with your product instead of skimming past it.',fits:'anything people want to hold: bags, shoes, furniture and gadgets'},$('#kit-gain'))}
+}
 function drawPins(t){ // returns true while something is still settling
   const h=L.h, y=scrollY; let more=false;
   for(const p of pins){

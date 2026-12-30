@@ -63,8 +63,18 @@ canvas{image-rendering:pixelated;display:block}
 .nav .me{font-weight:600;font-size:20px;letter-spacing:-.02em}
 .nav nav{display:flex;align-items:center;gap:32px}
 .nav .cta{font-weight:600}
-@media(hover:hover){.nav a:hover{color:var(--acc)}}
-.nav.up .nav-in{width:min(600px,calc(100% - 24px));height:60px;padding:0 10px 4px 24px;transform:translateY(46px)}
+.nav nav button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:500;white-space:nowrap;cursor:pointer}
+#tech{position:fixed;inset:116px 0 auto;margin-inline:auto;width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 130px);overflow:auto;padding:0;border:0;background:none;color:#111318}
+@supports not selector(:popover-open){#tech:not(.open){display:none}}
+.tech-in{position:relative;isolation:isolate;padding:22px 24px 30px;background:var(--ink);clip-path:var(--cut)}
+.tech-in::before{content:"";position:absolute;z-index:-1;inset:3px 3px 8px;background:#fff;clip-path:var(--cut)}
+.tech-in h2{margin:0 0 18px;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.tech-in ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tech-in li{display:grid;justify-items:center;gap:10px;padding:14px 2px;background:var(--mist);clip-path:var(--cut);font-size:14px;font-weight:600}
+.tech-in svg{width:32px;height:32px;fill:currentColor}
+@media(max-width:640px){.tech-in ul{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.tech-in li{font-size:15px}}
+@media(hover:hover){.nav a:hover,.nav nav button:hover{color:var(--acc)}}
+.nav.up .nav-in{width:min(720px,calc(100% - 24px));height:60px;padding:0 10px 4px 24px;transform:translateY(46px)}
 .nav.up .nav-in::before,.nav.up .nav-in::after{opacity:1}
 .nav.up nav{gap:24px}
 .nav.up .cta{background:var(--acc);color:var(--on);clip-path:var(--cut);min-height:42px;padding-inline:18px}
@@ -97,6 +107,7 @@ canvas{image-rendering:pixelated;display:block}
 .case{border-top:4px solid var(--ink);background:var(--bg)}
 .kindof{font-weight:600;color:var(--acc);margin-bottom:10px}
 .txt h3+p{color:var(--mute);margin-block:16px 22px;max-width:30em}
+.fits{font-size:17px;line-height:1.4;color:var(--mute);max-width:30em}.txt .fits{margin-block:0 22px}.fits b{color:var(--ink);font-weight:600}.lead-case .fits{grid-column:2}
 .lead-case{border-top:0}
 .lead-case .txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 56px;align-items:end}
 .lead-case .kindof{grid-column:1/-1}.lead-case h3{font-size:clamp(34px,3.9vw,64px);grid-row:2/4;align-self:start}
@@ -127,12 +138,6 @@ canvas{image-rendering:pixelated;display:block}
 .pause:focus-visible{outline-color:#fff;outline-offset:-6px}
 .thumb{position:absolute;right:4px;top:4px;width:6px;height:16%;background:var(--acc);pointer-events:none}
 .case.side{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr)}
-.gain{background:var(--mist);display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.05fr);gap:18px clamp(24px,3.4vw,56px);align-items:start;padding-block:clamp(40px,6.5svh,72px)}
-#kit-gain{margin-top:clamp(60px,10svh,100px)}.built:has(#kit-gain){padding-bottom:0}
-.gain h4{margin:0;font-size:clamp(26px,2.3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-.gain p{margin:0;font-size:clamp(20px,1.75vw,28px);line-height:1.4;max-width:34em;text-wrap:pretty}
-.gain .fits{margin-top:16px;font-size:17px;color:var(--mute)}.fits b{color:var(--ink);font-weight:600}
-@media(max-width:900px){.gain{grid-template-columns:minmax(0,1fr)}}
 .sites .head{padding-top:clamp(36px,6svh,64px)}
 .quid{--bg:#0d0b5a;--ink:#ffffff;--acc:#a9adff;--on:#0d0b5a;--mist:#1c1a72;--mute:#c9cbf2;--rule:#3a3890;background:var(--bg);color:var(--ink);padding-top:clamp(44px,8svh,90px)}
 .quid h2{font-size:clamp(48px,min(9.4vw,17svh),200px);margin-left:-.04em;color:var(--acc)}
@@ -213,12 +218,7 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 #msg:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 footer{margin-top:clamp(64px,10svh,110px);padding-top:24px;border-top:4px solid var(--on);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
 footer .row a{padding-block:10px;font-weight:600}
-.langs{flex-basis:100%}.langs summary{--f:var(--acc);--t:var(--on);--e:var(--on);list-style:none}.langs summary::-webkit-details-marker{display:none}
-.langs[open] summary{--f:var(--on);--t:var(--acc)}@media(hover:hover){.langs summary:hover{--f:var(--on);--t:var(--acc)}}
-.langs ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,132px));gap:12px}
-.langs li{background:#fff;color:#111318;clip-path:var(--cut);display:grid;justify-items:center;gap:10px;padding:20px 8px 16px;font-size:16px;font-weight:600}
-.langs svg{width:34px;height:34px;fill:currentColor}
-@media(max-width:640px){.langs ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.langs li{font-size:15px;padding-inline:4px}}
+footer .link{padding-block:10px;font-weight:600}@media(min-width:901px){.small-only{display:none}}
 .credit{padding-block:10px;font-size:16px}
 dialog{color:var(--ink);background:var(--bg);border:4px solid var(--ink);padding:0}
 dialog:modal{overscroll-behavior:contain}
@@ -250,11 +250,11 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
 #machine{justify-self:center;max-width:min(100%,38svh)}
 .hero{padding-top:64px}.yours h2,.contact h2{font-size:21vw}.quid h2{font-size:13.4vw}
 .btn.big{min-height:64px;font-size:20px;padding-inline:24px}.hero .row{gap:14px 20px}.letter p{padding-right:60px}.letter b{min-width:84px}#stamp{width:52px}
-.nav nav a:not(.cta){display:none}
+.nav nav a:not(.cta),.nav nav button{display:none}
 .nav.up .nav-in{padding-left:20px}
 .who{min-height:0;gap:0}.chat{padding-block:90px 20px;gap:18px}#big{height:420px}
 .pin{align-content:center;padding-block:104px 20px;gap:18px}.side .frame{order:-1}
-.side h3{font-size:28px}.side .txt h3+p{font-size:16px;line-height:1.45;margin-block:10px 14px}.lead-case h3{grid-row:auto;margin-bottom:14px}
+.side h3{font-size:28px}.side .txt h3+p{font-size:16px;line-height:1.4;margin-block:8px 8px}.side .txt .fits{font-size:15px;margin-bottom:12px}.lead-case h3{grid-row:auto;margin-bottom:14px}
 .run{height:calc(100svh + var(--n,0)*48svh)}
 .peek{max-width:260px}
 #visitor{left:auto;right:4vw;height:30svh}
@@ -267,10 +267,12 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
 .lab{font-size:13px;bottom:20px}.lab.b{left:10px}.lab.a{right:66px}
 .shot .bar::after{width:36px;height:36px}
 }
-@media(max-width:900px) and (max-height:620px){.side .pin{padding-top:100px;gap:12px}.side .txt h3+p{display:none}}
+@media(max-width:640px) and (max-height:690px){.side .pin{padding-block:100px 6px;gap:12px}.side .txt h3{font-size:26px}.side .txt h3+p{font-size:15px;margin-block:6px}.side .txt .fits{font-size:14px;margin-bottom:4px}}
+@media(max-width:640px) and (max-height:645px){.side .txt .kindof{display:none}}
+@media(max-width:900px) and (max-height:620px){.side .pin{padding-top:100px;gap:8px}.side .txt h3{font-size:23px}.side .txt h3+p{display:none}.side .txt .fits{margin-top:6px}}
 @media(max-width:1000px) and (max-height:480px) and (orientation:landscape){
 .nav.up .nav-in{transform:translateY(6px);height:52px}.nav.up #walker,.nav.up #walker-say{display:none}
-.side .pin{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);padding-block:66px 8px;align-content:center;gap:20px}.side .frame{order:0;max-width:calc((100svh - 86px)*1.6)}.side .txt h3{font-size:22px}
+.side .pin{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);padding-block:66px 8px;align-content:center;gap:20px}.side .frame{order:0;max-width:calc((100svh - 86px)*1.6)}.side .txt h3{font-size:22px}.side .txt .fits{display:none}
 .hero>.w{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-content:center}.hero h1{font-size:min(11vw,24svh)}#machine{max-width:70svh}
 }
 @media(prefers-reduced-motion:reduce){
@@ -295,10 +297,26 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
       <a href="#sites">Sites</a>
       <a href="#built">Built</a>
       <a href="#moving">Posters</a>
+      <button type="button" popovertarget="tech">Technology</button>
       <a class="cta" href="#contact">Start a project</a>
     </nav>
   </div>
 </header>
+
+<div id="tech" popover role="dialog" aria-labelledby="tech-t">
+  <div class="tech-in">
+    <h2 id="tech-t">Technology used</h2>
+    <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>HTML</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"/></svg>CSS</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg>C++</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>Three.js</li>
+  </ul>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero" data-name="">
@@ -315,7 +333,7 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
   <section class="sites" id="sites" data-name="Sites">
     <div class="w head">
       <h2>Six sites, rebuilt</h2>
-      <p>You see the old site first, then mine. Your scroll moves each one, from its first screen to its footer. Under each is how it helps a business.</p>
+      <p>You see the old site first, then mine. Your scroll moves each one, from its first screen to its footer. Beside each is what it does for a business, and who else it would suit.</p>
     </div>
     <div id="cases"></div>
   </section>
@@ -350,10 +368,11 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
         <h3>A backpack you can open</h3>
         <p>A 3D portfolio for a designer who doesn't exist. Turn the bag, open the front pocket and pick a patch to see a project.</p>
         <p>It's a study of <span class="nb">Kayn Xu's</span> backpack portfolio. The idea and layout come from there. I modelled the bag and wrote the code to learn how to build something like it.</p>
+        <p>People stay longer with a product they can turn and open.</p>
+        <p class="fits"><b>Works just as well for</b> bags, shoes, furniture, gadgets and anything people want to hold.</p>
         <p class="row"><button class="btn" type="button" data-open="kit">Open the backpack</button></p>
       </div>
     </div>
-    <div id="kit-gain"></div>
   </section>
 
   <section class="moving" id="moving" data-name="They move">
@@ -443,18 +462,8 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
           <a href="mailto:sabarinath.sa@icloud.com">Email</a>
           <a data-wa href="https://wa.me/919895755442" target="_blank" rel="noopener">WhatsApp</a>
           <a href="tel:+919895755442">Call +91 98957 55442</a>
+          <button class="link small-only" type="button" popovertarget="tech">Technology used</button>
         </p>
-        <details class="langs">
-          <summary class="btn sm">Languages I use</summary>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>HTML</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"/></svg>CSS</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg>C++</li>
-          </ul>
-        </details>
       </footer>
     </div>
   </section>
