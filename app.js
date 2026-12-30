@@ -232,7 +232,8 @@ function film(src,poster,label,ratio){
 /* the wall of moving posters: only the ones on screen play, and one button stops them all */
 const wall={held:calm}, hold=$('#wall-hold'), M=$('#mover'), mf=$('#m-film'); let mi=0;
 const holdSay=()=>{hold.textContent=wall.held?'Play the posters':'Pause the posters'}; holdSay();
-const early=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;early.unobserve(v);v.poster=v.dataset.poster;if(calm||navigator.connection?.saveData)return;const k=$('#kit-film video'),go=()=>{if(!v.src){v.preload='auto';v.src=v.dataset.src;v.sync()}};k?.src&&k.readyState<3&&!k.error?k.addEventListener('canplay',go,{once:true}):go()}),{rootMargin:'0px 0px 2000px'}); // a head start, so they are moving on arrival
+const early=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;early.unobserve(v);v.poster=v.dataset.poster;if(calm||navigator.connection?.saveData)return;const k=$('#kit-film video'),go=()=>{if(!v.src){v.preload='auto';v.src=v.dataset.src;v.sync()}};
+  if(k.readyState<4&&!k.error&&k.getBoundingClientRect().bottom>0){if(!k.src){k.preload='auto';k.src=k.dataset.src;k.sync()}k.addEventListener('canplaythrough',go,{once:true});k.addEventListener('error',go,{once:true})}else go()}),{rootMargin:'0px 0px 2000px'}); // a head start, so they are moving on arrival
 const wallVids=MOVES.map(([id,says,en],i)=>{
   const v=el('video',{muted:true,loop:true,playsInline:true,preload:'none',width:480,height:600,tabIndex:-1}); v.dataset.src=`assets/moving/${id}.mp4`; v.dataset.poster=`assets/moving/${id}.webp`; v.setAttribute('aria-hidden','true');
   v.sync=()=>v.inView&&!wall.held&&!document.querySelector('dialog[open]')?(v.src||(v.src=v.dataset.src),v.play().catch(e=>{if(e.name==='NotAllowedError'&&!wall.held){wall.held=true;holdSay()}})):v.pause();
@@ -252,7 +253,7 @@ const DIST={eyerov:9,nucore:7,easecruit:5,retail:5.6,raintech:4.6,cydez:4.6,pers
 const filmSrc=id=>`assets/films/${id}${small?'-s':''}.mp4`;
 const settled=new Promise(r=>{const go=()=>setTimeout(r,scrollY>50?0:400); document.readyState==='complete'?go():addEventListener('load',go,{once:true}); addEventListener('scroll',r,{once:true,passive:true})});
 /* a host can refuse a file once and send it a second later, so ask again before giving up */
-const grab=async(u,o)=>{for(let a=0;;a++){try{const r=await fetch(u,o);if(!r.ok)throw Error(r.status);return r}catch(e){if(a>3)throw e;await new Promise(z=>setTimeout(z,500*2**a))}}};
+const grab=async(u,o)=>{for(let a=0;;a++){try{const r=await fetch(u,o);if(!r.ok)throw Error(r.status);return r}catch(e){if(a>3||o?.signal?.aborted)throw e;await new Promise(z=>setTimeout(z,500*2**a))}}};
 class Reel{
   constructor(id,cv,vid){Object.assign(this,{id,cv,vid,drawn:-1,fed:-1,got:0,goal:-1,busy:0,tries:0})}
   async load(){ if(this.started)return; this.started=true;
@@ -265,8 +266,9 @@ class Reel{
       this.n=x.size.length; this.size=x.size; this.gop=x.gop; this.pos=[]; let o=x.start; for(const s of x.size){this.pos.push(o);o+=s}
       this.buf=new Uint8Array(o); this.cv.width=x.w; this.cv.height=x.h; this.g=this.cv.getContext('2d',{alpha:false});
       for(let a=0;this.got<o;a++){ // a dropped connection carries on from where it stopped
-        const res=await grab(filmSrc(this.id),this.got?{headers:{Range:`bytes=${this.got}-`}}:undefined), r=res.body.getReader(); let at=res.status===206?this.got:0;
-        try{for(;;){const {done,value}=await r.read(); if(done)break; const v=value.subarray(0,o-at); this.buf.set(v,at); at+=v.length; if(at>this.got){this.got=at;wake()}}}catch(e){if(a>4)throw e}
+        if(!this.near)await new Promise(z=>this.go=z); // scrolled away: leave the connection to what is on screen
+        const signal=(this.ctl=new AbortController()).signal;
+        try{const res=await grab(filmSrc(this.id),{signal,headers:this.got?{Range:`bytes=${this.got}-`}:{}}), r=res.body.getReader(); let at=res.status===206?this.got:0; for(;;){const {done,value}=await r.read(); if(done)break; const v=value.subarray(0,o-at); this.buf.set(v,at); at+=v.length; if(at>this.got){this.got=at;wake()}}}catch(e){if(signal.aborted){a--;continue}if(a>4)throw e}
         if(a>4&&this.got<o)throw Error('short'); }
     }catch(e){ this.plain() }
   }
@@ -349,7 +351,7 @@ function toy(R,t){const g=R.g;R.from||=t-300;g.fillStyle='#111318';g.fillRect(0,
 function drawRigs(t){let on=false;for(const R of rigs)if(visible(R.cv)){on=true;if(t-R.t>30){R.t=t;toy(R,t)}}return on}
 
 const pins=[];
-const near=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target.reel; if(e.isIntersecting)r.load(); else if(!r.ready)r.close()}),{rootMargin:'200% 0px'});
+const near=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target.reel; r.near=e.isIntersecting; if(r.near){r.go?.();r.load()} else {r.ctl?.abort();if(!r.ready)r.close()}}),{rootMargin:'200% 0px'});
 function pinned(c,i,into){
   const cv=el('canvas',{className:'reel'}), v=el('video',{muted:true,playsInline:true,preload:'none',hidden:true}); cv.setAttribute('role','img'); for(const x of[cv,v])x.setAttribute('aria-label',`${c.kind}, the whole page`);
   const first=el('img',{src:`assets/after/${c.id}.webp`,alt:'',loading:'lazy',decoding:'async',width:1280,height:800}), thumb=el('i',{className:'thumb'});
