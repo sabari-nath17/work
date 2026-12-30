@@ -32,6 +32,24 @@ const OWN = [
    url:'https://sabari-nath17.github.io', framed:true, own:true, note:''},
 ];
 /* name, what it is, then the palette: background, ink, accent, text on accent, second background */
+/* moving posters: file, what it says, what that means in English */
+const MOVES = [
+  ['monkey','Website undo? Und. Nokkalle!','Do you have a website? I do. Don\'t look!'],
+  ['hen','Customer vannu. Kandu. Poyi! Website mosham!','The customer came. Saw it. Left! Bad website!'],
+  ['fish','Kada kollaam. Website kollilla!','The shop is good. The website isn\'t!'],
+  ['puli','Kada puli! Website poocha.','The shop is a tiger. The website is a cat.'],
+  ['goat','PDF ayakkalle! Link ayakku!','Don\'t send a PDF. Send a link!'],
+  ['ellaam','Kada kollaam. Chaaya kollaam. Website?','The shop is good. The tea is good. The website?'],
+  ['crow','Kaakka polum nokkilla!','Not even a crow looks at it!'],
+  ['elephant','Kada aana! Website kunju!','The shop is an elephant. The website is tiny!'],
+  ['chaya','Chaaya super! Website thanuthu! Choodaakkaam?','The tea is super! The website went cold! Shall we warm it up?'],
+  ['tortoise','Website load aayo?','Has the website loaded?'],
+  ['dog','Website urakkamaano?','Is the website asleep?'],
+  ['auto','Customer varunnu! Website ready aano?','Customers are coming! Is the website ready?'],
+  ['peacock','Nokkippokum! Athaanu website!','You can\'t help looking. That\'s a website!'],
+  ['snake','Nalla website thazhe undu!','There\'s a good website below!'],
+  ['rooster','2027 aayi! Website 2007!','It\'s 2027! The website is from 2007!'],
+];
 const POSTERS = [
   ['Offbeat','Modern jazz weekend','#f6eedb','#14130f','#b8330f','#ffffff','#ece1c8'],
   ['High Dive','Platform diving invitational','#eaf4f4','#0a1a5c','#1f4fd8','#ffffff','#d6e6f0'],
@@ -177,7 +195,7 @@ cc.onpointerenter=()=>peekT=performance.now();
 function drawCensored(t){cg.clearRect(0,0,65,70);const open=t-peekT<1400;me(cg,10,open?2:4,{look:open?lookAt(cc):0,blink:open&&t-peekT>900&&t-peekT<1040,censor:open?0:1})}
 
 /* ---------- films ---------- */
-const load=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;v.src=v.dataset.src;load.unobserve(v);v.sync()}}),{rootMargin:'700px'});
+const load=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster)v.poster=v.dataset.poster;if(!calm||!v.dataset.poster)v.src=v.dataset.src;load.unobserve(v);v.sync()}}),{rootMargin:'700px'});
 const play=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.inView=e.intersectionRatio>=.35;v.sync()}),{threshold:[0,.35,.6]});
 const films=[];
 function film(src,poster,label,ratio){
@@ -190,6 +208,20 @@ function film(src,poster,label,ratio){
   v.addEventListener('timeupdate',()=>{if(v.duration)thumb.style.transform=`translateY(${v.currentTime/v.duration*(shot.clientHeight*.84-8)}px)`});
   load.observe(v);play.observe(v);films.push([v]); return {v,shot,btn};
 }
+/* the wall of moving posters: only the ones on screen play, and one button stops them all */
+const wall={held:calm}, hold=$('#wall-hold'), M=$('#mover'), mf=$('#m-film'); let mi=0;
+const holdSay=()=>{hold.textContent=wall.held?'Play the posters':'Pause the posters'}; holdSay();
+const wallVids=MOVES.map(([id,says,en],i)=>{
+  const v=el('video',{muted:true,loop:true,playsInline:true,preload:'none',width:560,height:700,tabIndex:-1}); v.dataset.src=`assets/moving/${id}.mp4`; v.dataset.poster=`assets/moving/${id}.webp`; v.setAttribute('aria-hidden','true');
+  v.sync=()=>v.inView&&!wall.held&&!document.querySelector('dialog[open]')?(v.src||(v.src=v.dataset.src),v.play().catch(e=>{if(e.name==='NotAllowedError'&&!wall.held){wall.held=true;holdSay()}})):v.pause();
+  const b=el('button',{type:'button',className:'mv',onclick:()=>openMove(i)},v); b.setAttribute('aria-label',`${says} Open the poster`); 
+  $('#wall').append(el('figure',{},b,el('figcaption',{textContent:en}))); load.observe(v);play.observe(v);films.push([v]); return v});
+hold.onclick=()=>{wall.held=!wall.held;holdSay();wallVids.forEach(v=>v.sync())};
+function openMove(i){mi=(i+MOVES.length)%MOVES.length;const [id,says,en]=MOVES[mi];mf.poster=`assets/moving/${id}.webp`;mf.src=`assets/moving/${id}-l.mp4`;mf.controls=calm;mf.setAttribute('aria-label',`Moving poster: ${en}`);$('#m-title').textContent=says;$('#m-says').textContent=en;if(!M.open){M.showModal();films.forEach(f=>f[0].sync())}if(!calm)mf.play().catch(()=>{mf.controls=true})}
+$('#m-prev').onclick=()=>openMove(mi-1); $('#m-next').onclick=()=>openMove(mi+1);
+M.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openMove(mi-1);if(e.key==='ArrowRight')openMove(mi+1)});
+M.addEventListener('close',()=>{mf.pause();mf.removeAttribute('src');mf.load();films.forEach(f=>f[0].sync())});
+$('#m-want').addEventListener('click',()=>{M.close();pick('poster')});
 /* Each site is pinned while you scroll, and your scroll moves the site inside the frame.
    A film is one mp4 plus a small list of where each frame sits in the file. Frames are decoded
    straight to a canvas, one request at a time, and can be shown while the rest is still downloading.

@@ -142,6 +142,26 @@ canvas{image-rendering:pixelated;display:block}
 .built{padding-bottom:clamp(90px,14svh,150px)}
 .kit{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:center}
 .kit p{color:var(--mute);margin-top:16px}.kit .row{margin-top:24px}
+.moving{background:var(--ink);color:var(--bg);padding-block:clamp(90px,14svh,160px)}
+.moving h2{font-size:clamp(54px,min(9.4vw,18svh),200px);margin-left:-.04em}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 56px;margin-block:clamp(28px,5svh,56px)}
+.why .lead{margin:0}.why ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.why li{color:color-mix(in srgb,var(--bg) 76%,var(--ink));font-size:17px;line-height:1.45}.why b{display:block;color:var(--bg);font-weight:600;font-size:20px;line-height:1.25;margin-bottom:6px}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,30px) clamp(10px,1.3vw,22px)}
+.mv{display:block;width:100%;padding:0;border:0;background:#f1e9d6;cursor:zoom-in;clip-path:var(--cut)}
+.mv video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.mv:focus-visible{outline:5px solid var(--red);outline-offset:-5px}
+.wall figcaption{font-size:16px;line-height:1.35;padding-top:10px;color:color-mix(in srgb,var(--bg) 80%,var(--ink));text-wrap:balance}
+.moving .after{margin-top:clamp(36px,6svh,64px)}
+.moving .btn.big{--f:var(--loud);--t:#111318;--e:var(--bg)}
+@media(hover:hover){.moving .btn.big:hover{--f:var(--bg);--t:var(--ink)}.moving .link:hover{color:inherit;text-decoration-thickness:3px}}
+@media(max-width:1100px){.why{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.moving h2{font-size:17.4vw}.why ul{grid-template-columns:minmax(0,1fr);gap:16px}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.wall figure:first-child{grid-column:1/-1}}
+#mover{width:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+#mover[open]{display:flex;align-items:stretch}
+#m-film{height:min(calc(100dvh - 40px),900px);width:auto;aspect-ratio:4/5;display:block;background:#f1e9d6}
+#mover>div{width:330px;padding:28px;display:flex;flex-direction:column;gap:18px}#mover form{margin-top:auto}
+@media(max-width:900px){#mover[open]{flex-direction:column}#m-film{width:100%;height:auto}#mover>div{width:100%}}
 .gallery{position:relative;background:var(--mist)}
 .stage{position:sticky;top:0;height:100svh;overflow:clip}
 .track{--h:min(62svh,132vw);position:absolute;left:0;top:calc(50% - var(--h)/2 - 20px);display:flex;align-items:start;gap:clamp(28px,5vw,84px);padding-inline:var(--pad) 30vw;will-change:transform}
@@ -262,7 +282,7 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
     <nav aria-label="Main">
       <a href="#sites">Sites</a>
       <a href="#built">Built</a>
-      <a href="#posters">Posters</a>
+      <a href="#moving">Posters</a>
       <a class="cta" href="#contact">Start a project</a>
     </nav>
   </div>
@@ -320,6 +340,22 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
         <p>It's a study of <span class="nb">Kayn Xu's</span> backpack portfolio. The idea and layout come from there. I modelled the bag and wrote the code to learn how to build something like it.</p>
         <p class="row"><button class="btn" type="button" data-open="kit">Open the backpack</button></p>
       </div>
+    </div>
+  </section>
+
+  <section class="moving" id="moving" data-name="They move">
+    <div class="w">
+      <h2 class="loud">Posters that won't sit&nbsp;still.</h2>
+      <div class="why">
+        <p class="lead">A WhatsApp group is a crowded wall. I made these fifteen to stop a thumb and earn a tap, using one drawing, one Manglish joke and one link.</p>
+        <ul>
+          <li><b>They move first.</b> In a chat full of still pictures, the one that moves gets seen.</li>
+          <li><b>They get to the joke fast.</b> A few big words, read before anyone scrolls on.</li>
+          <li><b>The link never leaves.</b> It stays on screen for the whole six seconds, then the loop starts again with no visible join.</li>
+        </ul>
+      </div>
+      <div class="wall" id="wall"></div>
+      <p class="row after"><a class="btn big" href="#contact" data-pick="poster">Get a moving poster</a><button class="link" type="button" id="wall-hold">Pause the posters</button></p>
     </div>
   </section>
 
@@ -421,6 +457,17 @@ dialog h1{font-size:clamp(24px,2.2vw,34px)}
     <p id="p-what"></p>
     <p class="row"><button class="btn" type="button" id="p-paint">Use these colours</button></p>
     <p class="row"><button class="link" type="button" id="p-prev">Previous</button><button class="link" type="button" id="p-next">Next</button><button class="link" type="button" id="p-reset" hidden>Original colours</button></p>
+    <form method="dialog"><button class="btn sm" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="mover" aria-labelledby="m-title" closedby="any">
+  <video id="m-film" muted loop playsinline width="720" height="900"></video>
+  <div>
+    <h1 id="m-title"></h1>
+    <p id="m-says"></p>
+    <p class="row"><a class="btn" href="#contact" id="m-want">Make one for me</a></p>
+    <p class="row"><button class="link" type="button" id="m-prev">Previous</button><button class="link" type="button" id="m-next">Next</button></p>
     <form method="dialog"><button class="btn sm" autofocus>Close</button></form>
   </div>
 </dialog>
