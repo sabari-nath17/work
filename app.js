@@ -197,23 +197,27 @@ function film(src,poster,label,ratio){
 const DIST={eyerov:9,nucore:7,easecruit:5,retail:5.6,raintech:4.6,cydez:4.6,personal:5}; // pinned length, in screens
 const filmSrc=id=>`assets/films/${id}${small?'-s':''}.mp4`;
 const settled=new Promise(r=>{const go=()=>setTimeout(r,scrollY>50?0:400); document.readyState==='complete'?go():addEventListener('load',go,{once:true}); addEventListener('scroll',r,{once:true,passive:true})});
+/* a host can refuse a file once and send it a second later, so ask again before giving up */
+const grab=async(u,o)=>{for(let a=0;;a++){try{const r=await fetch(u,o);if(!r.ok)throw Error(r.status);return r}catch(e){if(a>3)throw e;await new Promise(z=>setTimeout(z,500*2**a))}}};
 class Reel{
   constructor(id,cv,vid){Object.assign(this,{id,cv,vid,drawn:-1,fed:-1,got:0,goal:-1,busy:0,tries:0})}
   async load(){ if(this.started)return; this.started=true;
     await settled; // the first screen gets the whole connection to itself
     try{
       if(!('VideoDecoder' in window))throw 0;
-      const x=await(await fetch(filmSrc(this.id).replace('mp4','json'))).json();
+      const x=await(await grab(filmSrc(this.id).replace('mp4','json'))).json();
       this.cfg={codec:x.codec,codedWidth:x.w,codedHeight:x.h,description:Uint8Array.from(atob(x.avcc),c=>c.charCodeAt()),optimizeForLatency:true};
       if(!(await VideoDecoder.isConfigSupported(this.cfg)).supported)throw 0;
       this.n=x.size.length; this.size=x.size; this.gop=x.gop; this.pos=[]; let o=x.start; for(const s of x.size){this.pos.push(o);o+=s}
       this.buf=new Uint8Array(o); this.cv.width=x.w; this.cv.height=x.h; this.g=this.cv.getContext('2d',{alpha:false});
-      const r=(await fetch(filmSrc(this.id))).body.getReader();
-      for(;;){const {done,value}=await r.read(); if(done)break; const v=value.subarray(0,o-this.got); this.buf.set(v,this.got); this.got+=v.length; wake()}
+      for(let a=0;this.got<o;a++){ // a dropped connection carries on from where it stopped
+        const res=await grab(filmSrc(this.id),this.got?{headers:{Range:`bytes=${this.got}-`}}:undefined), r=res.body.getReader(); let at=res.status===206?this.got:0;
+        try{for(;;){const {done,value}=await r.read(); if(done)break; const v=value.subarray(0,o-at); this.buf.set(v,at); at+=v.length; if(at>this.got){this.got=at;wake()}}}catch(e){if(a>4)throw e}
+        if(a>4&&this.got<o)throw Error('short'); }
     }catch(e){ this.plain() }
   }
   async plain(){ // fallback: seek a video
-    this.close(); this.n=0; const v=this.vid; v.hidden=false; let u=filmSrc(this.id); try{u=URL.createObjectURL(await(await fetch(u)).blob())}catch{}
+    this.close(); this.n=0; const v=this.vid; v.hidden=false; let u=filmSrc(this.id); try{u=URL.createObjectURL(await(await grab(u)).blob())}catch{}
     v.onseeked=v.onloadeddata=()=>wake(); v.src=u; v.load(); v.play().then(()=>v.pause()).catch(()=>{}); this.ready=true }
   open(){ this.fed=-1; this.busy=0;
     this.dec=new VideoDecoder({output:f=>{ if(f.timestamp===this.goal){this.g.drawImage(f,0,0);this.drawn=this.goal;this.busy=0;this.tries=0;if(!this.on){this.on=true;this.cv.classList.add('on')}wake()} f.close() },
