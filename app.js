@@ -216,7 +216,7 @@ cc.onpointerenter=()=>peekT=performance.now();
 function drawCensored(t){cg.clearRect(0,0,65,70);const open=t-peekT<1400;me(cg,10,open?2:4,{look:open?lookAt(cc):0,blink:open&&t-peekT>900&&t-peekT<1040,censor:open?0:1})}
 
 /* ---------- films ---------- */
-const load=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster)v.poster=v.dataset.poster;if(!calm||!v.dataset.poster)v.src=v.dataset.src;load.unobserve(v);v.sync()}}),{rootMargin:'700px'});
+const load=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster)v.poster=v.dataset.poster;if(!calm&&!navigator.connection?.saveData)v.preload='auto';if(!calm||!v.dataset.poster)v.src=v.dataset.src;load.unobserve(v);v.sync()}}),{rootMargin:'2600px'});
 const play=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.inView=e.intersectionRatio>=.35;v.sync()}),{threshold:[0,.35,.6]});
 const films=[];
 function film(src,poster,label,ratio){
@@ -232,7 +232,7 @@ function film(src,poster,label,ratio){
 /* the wall of moving posters: only the ones on screen play, and one button stops them all */
 const wall={held:calm}, hold=$('#wall-hold'), M=$('#mover'), mf=$('#m-film'); let mi=0;
 const holdSay=()=>{hold.textContent=wall.held?'Play the posters':'Pause the posters'}; holdSay();
-const early=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;early.unobserve(v);v.poster=v.dataset.poster;if(calm||navigator.connection?.saveData)return;v.preload='auto';v.src=v.dataset.src;v.sync()}),{rootMargin:'0px 0px 2000px'}); // a head start, so they are moving on arrival
+const early=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;early.unobserve(v);v.poster=v.dataset.poster;if(calm||navigator.connection?.saveData)return;const k=$('#kit-film video'),go=()=>{if(!v.src){v.preload='auto';v.src=v.dataset.src;v.sync()}};k?.src&&k.readyState<3&&!k.error?k.addEventListener('canplay',go,{once:true}):go()}),{rootMargin:'0px 0px 2000px'}); // a head start, so they are moving on arrival
 const wallVids=MOVES.map(([id,says,en],i)=>{
   const v=el('video',{muted:true,loop:true,playsInline:true,preload:'none',width:480,height:600,tabIndex:-1}); v.dataset.src=`assets/moving/${id}.mp4`; v.dataset.poster=`assets/moving/${id}.webp`; v.setAttribute('aria-hidden','true');
   v.sync=()=>v.inView&&!wall.held&&!document.querySelector('dialog[open]')?(v.src||(v.src=v.dataset.src),v.play().catch(e=>{if(e.name==='NotAllowedError'&&!wall.held){wall.held=true;holdSay()}})):v.pause();
