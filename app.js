@@ -4,38 +4,32 @@ const CASES = [
    text:'People scroll, and they dive: from the surface, past each machine, into a flooded tunnel. They know what the vehicle does before anyone has to explain it.',
    url:'https://6b2c032877502476c595e80f--eyerov-concept-6p4x.netlify.app/', framed:false,
    gain:'A complicated machine is hard to sell in a paragraph. Let buyers watch it do the job, and your first call is about their project, not about what the thing is.',
-   fits:'machine makers, factories, property and tourism',
-   parts:[['three','Draws the vehicle, the water and the tunnel in 3D.'],['wasm','Does the heavy 3D sums, so the dive keeps moving.'],['react','Builds every page from pieces that get used again.'],['lenis','Ties the dive to your scroll, without jerks.'],['tailwind','Keeps type, spacing and colour the same on every page.'],['vite','Splits the site up, so each page brings only its own code.'],['ts','Checks the code for mistakes while I write it.']]},
+   fits:'machine makers, factories, property and tourism'},
   {id:'nucore', kind:'Travel software', title:'One line, and they know what you sell.',
    text:'The first line says what the software does. Then the pages show it running on a laptop and a phone, so nobody has to imagine it.',
    url:'https://nucore-concept-sabarinath.vercel.app', framed:true,
    gain:'People decide fast whether a page is for them. When the first line answers that, the right ones stay and the first email they send you is a useful one.',
-   fits:'software companies, agencies and anything that takes too long to explain',
-   parts:[['three','Draws the desk on the first screen in 3D.'],['gsap','Moves the scenes in step with your scroll.'],['lenis','Smooths the scroll that drives those scenes.'],['esbuild','Packs the scripts into a few small files.'],['node','Runs the tools that build the site.'],['js','Runs the page itself, without a framework.']]},
+   fits:'software companies, agencies and anything that takes too long to explain'},
   {id:'easecruit', kind:'AI interviews', title:'They try it before they book.',
    text:'Visitors can play a sample question on the first screen. Then the page follows one candidate, from the application to the final report.',
    url:'https://concept--easecruit-design-preview.netlify.app/', framed:true,
    gain:'Trying a thing beats reading about it. People who book a demo already know what they\'re booking, so you spend less time on calls that go nowhere.',
-   fits:'apps, courses, clinics and any service people want to test first',
-   parts:[['webgpu','Draws the voice orb that moves while the question plays.'],['wasm','Shapes that orb, many lines at a time.'],['three','Draws the padlock in the security section in 3D.'],['gsap','Times each step of the candidate\'s story.'],['esbuild','Packs the scripts and styles for the browser.'],['ts','Checks the code for mistakes while I write it.']]},
+   fits:'apps, courses, clinics and any service people want to test first'},
   {id:'retail', kind:'Shop billing', title:'A shopkeeper sees their own day in it.',
    text:'The page walks through one sale: the bill, the receipt, the stock. The menu is six clear links, so nobody gets lost.',
    url:'https://retail-daddy-preview.vercel.app/', framed:true,
    gain:'Busy people don\'t read feature lists. They look for their own problem. Show them that moment at the counter, and they can picture using it tomorrow.',
-   fits:'shops, restaurants, salons and booking tools',
-   parts:[['react','Builds the page from pieces like the bill and the receipt.'],['vite','Shrinks and packs the site before it goes live.'],['node','Runs the tools that build the site.'],['ts','Checks the code for mistakes while I write it.']]},
+   fits:'shops, restaurants, salons and booking tools'},
   {id:'raintech', kind:'Custom software', title:'The right client finds the right service.',
    text:'One sentence says what the company builds. Visitors then filter the services by type and land on the one they came for.',
    url:'https://raintech-software-preview.vercel.app/', framed:true,
    gain:'If you do many things, people leave when they can\'t find theirs. Here it\'s a tap or two away, so a long list becomes a reason to stay.',
-   fits:'agencies, contractors, hospitals and anyone with a long list of services',
-   parts:[['js','Runs the whole site, filters included, without a framework.'],['lenis','Smooths the scroll from section to section.'],['python','Prepares the pages before they go live.']]},
+   fits:'agencies, contractors, hospitals and anyone with a long list of services'},
   {id:'cydez', kind:'Software studio', title:'People remember who they met.',
    text:'Solid colour, the founder up front, then the work and the numbers. It feels like meeting the team, not reading a brochure.',
    url:'https://demo--cydez-concept-e64975.netlify.app', framed:true,
    gain:'Clients open a few companies side by side, and most of those sites look alike. The one with a face and a colour is the one they can still name later.',
-   fits:'studios, consultants, law firms and builders',
-   parts:[['react','Builds every page from pieces that get used again.'],['three','Draws the glass emblem in the studio section in 3D.'],['mui','Supplies the menus, tabs and forms.'],['lenis','Smooths the scroll from section to section.'],['node','Runs the tools that build the site.']]},
+   fits:'studios, consultants, law firms and builders'},
 ];
 /* the startup, near the end: client work comes first */
 const MINE = [
@@ -49,8 +43,7 @@ const OWN = [
    text:'This one is entirely personal. It is blue ink on pale paper, and the words are drawn in as you scroll. I paid close attention to every detail, the ink most of all.',
    url:'https://sabari-nath17.github.io', framed:true, own:true, note:'',
    gain:'This is how far I go when nobody is checking. Your site gets the same attention.',
-   fits:'artists, founders and anyone who is the brand',
-   parts:[['gsap','Times the ink to your scroll.'],['js','Draws the ink on the page, stroke by stroke.']]},
+   fits:'artists, founders and anyone who is the brand'},
 ];
 /* name, what it is, then the palette: background, ink, accent, text on accent, second background */
 /* moving posters: file, what it says, what that means in English */
@@ -239,8 +232,9 @@ const wallVids=MOVES.map(([id,says,en],i)=>{
   v.sync=()=>v.inView&&!wall.held&&!document.querySelector('dialog[open]')?(v.src||(v.src=v.dataset.src),v.play().catch(e=>{if(e.name==='NotAllowedError'&&!wall.held){wall.held=true;holdSay()}})):v.pause();
   const b=el('button',{type:'button',className:'mv',onclick:()=>openMove(i)},v); b.setAttribute('aria-label',`${says} Open the poster`); 
   $('#wall').append(el('figure',{},b,el('figcaption',{textContent:en}))); early.observe(v);play.observe(v);films.push([v]); return v});
+const hush=()=>wallVids.forEach(v=>{if(v.src&&v.readyState<4){v.removeAttribute('src');v.load()}}); // something was opened: it gets the connection, and unfinished posters start again on close
 hold.onclick=()=>{wall.held=!wall.held;holdSay();wallVids.forEach(v=>v.sync())};
-function openMove(i){mi=(i+MOVES.length)%MOVES.length;const [id,says,en]=MOVES[mi];mf.poster=`assets/moving/${id}.webp`;mf.src=`assets/moving/${id}-l.mp4`;mf.controls=calm;mf.setAttribute('aria-label',`Moving poster: ${en}`);$('#m-title').textContent=says;$('#m-says').textContent=en;if(!M.open){M.showModal();films.forEach(f=>f[0].sync())}if(!calm)mf.play().catch(()=>{mf.controls=true})}
+function openMove(i){hush();mi=(i+MOVES.length)%MOVES.length;const [id,says,en]=MOVES[mi];mf.poster=`assets/moving/${id}.webp`;mf.src=`assets/moving/${id}-l.mp4`;mf.controls=calm;mf.setAttribute('aria-label',`Moving poster: ${en}`);$('#m-title').textContent=says;$('#m-says').textContent=en;if(!M.open){M.showModal();films.forEach(f=>f[0].sync())}if(!calm)mf.play().catch(()=>{mf.controls=true})}
 $('#m-prev').onclick=()=>openMove(mi-1); $('#m-next').onclick=()=>openMove(mi+1);
 M.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openMove(mi-1);if(e.key==='ArrowRight')openMove(mi+1)});
 M.addEventListener('close',()=>{mf.pause();mf.removeAttribute('src');mf.load();films.forEach(f=>f[0].sync())});
@@ -294,61 +288,9 @@ class Reel{
     return true
   }
 }
-/* ---------- what each site is built with ----------
-   name, colour, text on that colour, and what a client gets from it. The logos are in assets/logos.svg */
-const TECH={
-  three:['Three.js','#ffa94d','#111318','People can look at your product from every side, right in the browser. Nothing to install.'],
-  wasm:['C++ and WebAssembly','#8f7cff','#111318','Heavy work runs at close to app speed, so rich pages stay smooth.'],
-  react:['React','#61dafb','#111318','New pages and features fit into what is already there. You don\'t pay to start again.'],
-  lenis:['Lenis','#ff98a2','#111318','Scrolling glides instead of jumping, and the whole site feels more expensive.'],
-  tailwind:['Tailwind CSS','#38bdf8','#111318','Your site still looks tidy after the twentieth page, whoever adds it.'],
-  vite:['Vite','#a97bff','#111318','Visitors download only what the page needs, so they wait less.'],
-  ts:['TypeScript','#5b9be6','#111318','Mistakes get caught at my desk, not by your customers.'],
-  gsap:['GSAP','#5fe06d','#111318','Movement leads the eye to the thing you want people to press.'],
-  mui:['Material UI','#4aa8ff','#111318','Menus and forms that are already tested, so your budget goes on what makes you different.'],
-  node:['Node.js','#7cc46a','#111318','Updates are built and checked by machine before anyone sees them.'],
-  esbuild:['esbuild','#ffcf00','#111318','Smaller files, so pages open sooner, even on mobile data.'],
-  webgpu:['WebGPU','#4f9dff','#111318','Moving graphics use the graphics chip, which leaves the rest of the page free to respond.'],
-  js:['JavaScript','#f7df1e','#111318','Less to download and less to maintain. Any developer can pick it up later.'],
-  python:['Python','#ffd54a','#111318','Repeat work is done by script, so changes across many pages cost you less time.'],
-};
-const ease3=x=>1-(1-clamp(x))**3, wrap=(t,n)=>(t%n)/n;
-/* one small moving picture per tool: g is a 128 by 72 pixel canvas, c the tool's colour, m where the pointer is, -1 to 1 */
-const TOY={
-  three(g,b,t,c,m){const a=t/1400+m*1.6,q=-.55,V=[];for(let i=0;i<8;i++){let x=i&1?1:-1,y=i&2?1:-1,z=i&4?1:-1;[x,z]=[x*Math.cos(a)-z*Math.sin(a),x*Math.sin(a)+z*Math.cos(a)];[y,z]=[y*Math.cos(q)-z*Math.sin(q),y*Math.sin(q)+z*Math.cos(q)];V.push([64+x*19,36+y*19,z])}
-    b('#2b2f3a',44,64,40,2);[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].map((f,i)=>[f,i,f.reduce((s,v)=>s+V[v][2],0)]).sort((x,y)=>x[2]-y[2]).slice(3).forEach(([f,i])=>{g.fillStyle=['#ffffff','#ffffff','#f5ce45','#f5ce45','#6f86ff','#6f86ff'][i];g.beginPath();f.forEach((v,k)=>g[k?'lineTo':'moveTo'](V[v][0],V[v][1]));g.closePath();g.fill();g.strokeStyle='#111318';g.lineWidth=1.5;g.stroke()})},
-  wasm(g,b,t,c){const p=wrap(t,3600);[['#5a6070',.38],[c,1.25]].forEach(([k,s],i)=>{const y=20+i*24,x=8+Math.min(104,p*s*130);b('#2b2f3a',8,y+9,112,2);b(k,8,y+9,x-8,2);b(k,x,y,8,8);b('#111318',x+(i?5:4),y+2,2,2)});b('#fff',119,14,2,44)},
-  react(g,b,t,c){const n=Math.floor(t/900)%12,h=wrap(t,900);for(let i=0;i<12;i++){const x=15+(i%4)*26,y=8+Math.floor(i/4)*20,on=i===n,u=on?Math.round(Math.sin(Math.min(1,h*2.5)*Math.PI)*3):0;b(on?c:'#2b2f3a',x,y-u,20,14);b(on?'#111318':'#5a6070',x+3,y+4-u,on?14*ease3(h*2):9,2);b(on?'#111318':'#5a6070',x+3,y+8-u,6,2)}},
-  lenis(g,b,t,c){const p=(1-Math.cos(wrap(t,4200)*Math.PI*2))/2,j=Math.round(p*4)/4;[[24,j,'#5a6070'],[72,p,c]].forEach(([x,v,k])=>{b('#2b2f3a',x,4,32,64);g.save();g.beginPath();g.rect(x+2,6,28,60);g.clip();for(let i=0;i<7;i++){const y=10+i*18-v*66;b(k,x+5,y,22,8);b(k,x+5,y+10,13,2)}g.restore();b('#fff',x+33,6+v*46,2,14)})},
-  tailwind(g,b,t,c){const s=ease3(Math.sin(wrap(t,4200)*Math.PI)*1.7),R=[[3,0,.7],[-4,5,1.3],[5,-3,.8],[-2,-5,1.2],[4,4,.75],[-5,1,1.25]];for(let i=0;i<6;i++){const [dx,dy,z]=R[i],k=1-s,w=28*(1+(z-1)*k),h=24*(1+(z-1)*k);b(i===1||i===5?c:s>.9?'#3b4152':'#5a6070',16+(i%3)*34+dx*k*1.6,9+Math.floor(i/3)*30+dy*k,w,h)}},
-  vite(g,b,t,c){const p=wrap(t,3200);for(let i=0;i<9;i++){const need=i===1||i===3||i===4,y=7+Math.floor(i/3)*21,x=17+(i%3)*33,v=clamp(p*7-(i*.12));b('#2b2f3a',x,y,28,15);if(need)b(c,x,y,28*ease3(v),15);b(need&&v>.6?'#111318':'#5a6070',x+4,y+4,12,2);b(need&&v>.6?'#111318':'#5a6070',x+4,y+9,18,2)}},
-  ts(g,b,t,c){const p=wrap(t,3800),fix=p>.52;[[16,46,'#5a6070'],[26,30,'#5a6070'],[36,58,fix?c:'#fff'],[46,38,'#5a6070']].forEach(([y,w,k],i)=>b(k,18+(i%2)*8,y,w*clamp(p*9-i*.6),4));if(p>.25&&!fix)for(let i=0;i<20;i++)b('#ff5a46',18+i*3,42+(i%2),3,1);if(fix){const u=ease3((p-.52)*6);b(c,94,26+4*(1-u),18,18);g.fillStyle='#111318';[[98,35],[100,37],[102,39],[104,36],[106,33],[108,31]].slice(0,Math.ceil(u*6)).forEach(([x,y])=>g.fillRect(x-1,y-1,3,3))}},
-  gsap(g,b,t,c){const p=wrap(t,3000);for(let i=0;i<6;i++){const u=clamp(p*2.4-i*.14),d=clamp(p*2.4-1.45-i*.07),e=u<1?1-Math.pow(2,-9*u)*Math.cos(u*9):1,y=60-e*(26+Math.sin(i*1.05)*14)+d*d*60;b('#2b2f3a',17+i*17,62,10,2);b(i===3?'#fff':c,17+i*17,y-10,10,10)}},
-  mui(g,b,t,c){const p=wrap(t,3000),r=clamp((p-.25)*3),on=p>.62;b(c,16,12,58,20);g.save();g.beginPath();g.rect(16,12,58,20);g.clip();if(r>0&&r<1){g.globalAlpha=.55*(1-r);g.fillStyle='#fff';g.beginPath();g.arc(48,22,r*46,0,7);g.fill()}g.restore();b('#111318',28,20,34,4);b(on?c:'#5a6070',88,16,26,12);b('#fff',on?102:90,18,10,8);b('#2b2f3a',16,42,98,2);b('#5a6070',16,50,44*clamp(p*3),4);b('#5a6070',16,58,70*clamp(p*3-.4),4);const x=48+(1-ease3(p*4))*40+(on?52:0)*ease3((p-.5)*6),y=24+(1-ease3(p*4))*30;g.fillStyle='#fff';for(let i=0;i<7;i++)g.fillRect(x,y+i,i<5?i+1:2,1)},
-  node(g,b,t,c){b('#5a6070',0,52,128,2);for(let i=0;i<10;i++)b('#2b2f3a',(i*14-t/60%14),56,6,3);for(let i=0;i<5;i++){const x=((t/38+i*34)%170)-26,done=x>58;b(done?c:'#fff',x,38,14,14);if(done){b('#111318',x+3,45,3,3);b('#111318',x+5,47,3,2);b('#111318',x+7,43,3,3);b('#111318',x+9,41,2,3)}}b(c,56,10,20,24);b('#111318',60,15,12,6);b(Math.floor(t/300)%2?'#fff':'#111318',62,17,3,2);b(c,64,34,4,3)},
-  esbuild(g,b,t,c){const p=wrap(t,3400),k=ease3((p-.12)*2.6);for(let i=0;i<16;i++){const x=12+(i%8)*13.6,y=i<8?10:52,s=9*(1-k*.7);if(k<1)b(i%3?'#5a6070':'#fff',x+(60-x)*k,y+(32-y)*k,s,s)}if(k>.75){const u=ease3((k-.75)*4)*(p>.9?1-(p-.9)*10:1),w=26*u;b(c,64-w/2,36-w/2,w,w);if(u>.8){b('#111318',57,30,6,2);b('#111318',61,33,6,6);b('#111318',57,40,6,2)}}},
-  webgpu(g,b,t,c){for(let k=0;k<5;k++){g.fillStyle=k%2?c:'#fff';for(let i=0;i<64;i++){const a=i/64*Math.PI*2,r=16+k*2.6+Math.sin(a*3+t/520+k*.7)*4*Math.sin(t/900+k)+Math.sin(a*2-t/700)*3;g.fillRect(Math.round(64+Math.cos(a)*r*1.15),Math.round(36+Math.sin(a)*r),1,1)}}b('#fff',60,30+2*Math.sin(t/200),2,12-4*Math.sin(t/200));b('#fff',64,28,2,16);b('#fff',68,30+2*Math.cos(t/200),2,12-4*Math.cos(t/200))},
-  js(g,b,t,c){const p=wrap(t,4000),L=[30,44,22,52,36];b('#2b2f3a',10,8,62,56);let n=p*320;L.forEach((w,i)=>{const s=clamp(n/w)*w;n-=w;if(s>0)b(i===2?c:'#fff',15+(i%3)*3,14+i*9,s*.9,3)});const h=Math.abs(Math.sin(t/330))*20*clamp((p-.45)*6);b('#5a6070',84,62,34,2);b(c,93,46-h,16,16);b('#111318',97,51-h,2,3);b('#111318',103,51-h,2,3);b('#111318',98,57-h,6,2)},
-  python(g,b,t,c){const p=wrap(t,3800);b(c,8,26,22,20);b('#111318',12,31,8,2);b('#111318',12,35,13,2);b('#111318',12,39,6,2);for(let i=0;i<6;i++){const u=ease3(p*5-.4-i*.42);if(u>0){const X=44+(i%3)*27,Y=8+Math.floor(i/3)*30,x=30+(X-30)*u,y=34+(Y-34)*u;b('#fff',x,y,20*u,24*u);if(u>.9){b(c,X+3,Y+3,14,6);b('#5a6070',X+3,Y+12,14,2);b('#5a6070',X+3,Y+16,9,2)}}}},
-};
-const rigs=[];
-const logo=k=>{if(k==='lenis')return el('b',{className:'word',textContent:'L',ariaHidden:'true'});const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','assets/logos.svg#'+k);s.setAttribute('aria-hidden','true');s.append(u);return s};
-function parts(c,into){
-  const cv=el('canvas',{width:128,height:72}),says=el('div',{className:'says'}),keys=el('div',{className:'keys'}),R={cv,g:cv.getContext('2d'),k:c.parts[0][0],m:0,t:0,from:0}; cv.setAttribute('aria-hidden','true'); keys.setAttribute('role','group'); keys.setAttribute('aria-label','What it\'s built with');
-  const all=c.parts.map(([k,does],i)=>{const [n,col,on,you]=TECH[k];
-    const b=el('button',{type:'button',className:'key'},logo(k),el('span',{textContent:n})); b.style.setProperty('--c',col);b.style.setProperty('--o',on);
-    const s=el('div',{className:'say'},el('h5',{textContent:n}),el('p',{textContent:does}),el('p',{className:'you'},el('b',{textContent:'What you get'}),you)); keys.append(b);says.append(s);
-    b.onclick=()=>{R.k=k;R.from=0;all.forEach(([x,y],j)=>{x.setAttribute('aria-pressed',i===j);y.classList.toggle('on',i===j)});screen.style.setProperty('--c',col);calm?toy(R,2300):wake()}; return [b,s]});
-  const screen=el('div',{className:'screen'},cv,says); says.setAttribute('aria-live','polite');
-  screen.onpointermove=e=>{const r=screen.getBoundingClientRect();R.m=(e.clientX-r.left)/r.width*2-1};
-  into.append(el('div',{className:'parts w'},
-    el('div',{className:'gain'},el('h4',{textContent:'How does this help your business?'}),el('p',{textContent:c.gain}),el('p',{className:'fits'},el('b',{textContent:'Works just as well for '}),c.fits+'.')),
-    el('div',{className:'rig'},el('p',{className:'tap',textContent:'Built with these. Press one.'}),keys,screen)));
-  all[0][0].setAttribute('aria-pressed',true);all.slice(1).forEach(([x])=>x.setAttribute('aria-pressed',false));all[0][1].classList.add('on');screen.style.setProperty('--c',TECH[R.k][1]);
-  rigs.push(R); watch.observe(cv); toy(R,2300);
-}
-function toy(R,t){const g=R.g;R.from||=t-300;g.fillStyle='#111318';g.fillRect(0,0,128,72);TOY[R.k](g,(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))},calm?2300:t-R.from,TECH[R.k][1],R.m)}
-function drawRigs(t){let on=false;for(const R of rigs)if(visible(R.cv)){on=true;if(t-R.t>30){R.t=t;toy(R,t)}}return on}
+/* ---------- under each site: what it does for a business ---------- */
+const gain=(c,into)=>into.append(el('div',{className:'gain w'},el('h4',{textContent:'How does this help your business?'}),
+  el('div',{},el('p',{textContent:c.gain}),el('p',{className:'fits'},el('b',{textContent:'Works just as well for '}),c.fits+'.'))));
 
 const pins=[];
 const near=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target.reel; r.near=e.isIntersecting; if(r.near){r.go?.();r.load()} else {r.ctl?.abort();if(!r.ready)r.close()}}),{rootMargin:'200% 0px'});
@@ -372,14 +314,14 @@ function pinned(c,i,into){
   const side=i||c.own||innerWidth<=900, pin=el('div',{className:'pin w'},el('div',{className:'frame'},shot)); (side?txt.lastChild:pin).append(next);
   const art=el('article',{className:side?'case side':'case lead-case',id:c.own?c.id:`site-${i+1}`});
   if(side)pin.prepend(txt); else art.append(el('div',{className:'w'},txt));
-  P.run=el('div',{className:'run'},pin); art.append(P.run); if(c.parts)parts(c,art); into.append(art);
+  P.run=el('div',{className:'run'},pin); art.append(P.run); if(c.gain)gain(c,art); into.append(art);
   if(calm){Object.assign(v,{hidden:false,controls:true,preload:'none',poster:first.src,src:filmSrc(c.id)});shot.classList.add('still')}
   else{P.run.style.setProperty('--n',c.dist||DIST[c.id]);P.run.reel=P.reel=new Reel(c.id,cv,v);near.observe(P.run);pins.push(P)}
 }
 CASES.forEach((c,i)=>pinned(c,i,$('#cases'))); OWN.forEach((c,i)=>pinned(c,i,$('#own'))); MINE.forEach((c,i)=>pinned(c,i,$('#mine')));
-{const {shot,btn}=film(filmSrc('kit'),'assets/after/kit.webp','Backpack portfolio, a tour','3/2');shot.append(btn);$('#kit-film').append(shot);
- parts({gain:'Give people something to turn, open and poke at, and they spend time with your product instead of skimming past it.',fits:'anything people want to hold: bags, shoes, furniture and gadgets',
-   parts:[['three','Draws the bag, its straps and every buckle in 3D. Drag it and they swing.'],['esbuild','Packs the bag, the code and the controls into one script.'],['js','Handles the dragging, the pockets and the tour.']]},$('#kit-parts'))}
+{const {v,shot,btn}=film(filmSrc('kit'),'assets/after/kit.webp','Backpack portfolio, a tour','3/2');shot.append(btn);$('#kit-film').append(shot);
+ v.addEventListener('canplaythrough',()=>document.head.append(el('link',{rel:'prefetch',href:'field-kit/kit.js',as:'script'})),{once:true}); // so the bag opens at once
+ gain({gain:'Give people something to turn, open and poke at, and they spend time with your product instead of skimming past it.',fits:'anything people want to hold: bags, shoes, furniture and gadgets'},$('#kit-gain'))}
 function drawPins(t){ // returns true while something is still settling
   const h=L.h, y=scrollY; let more=false;
   for(const p of pins){
@@ -398,7 +340,7 @@ function drawPins(t){ // returns true while something is still settling
 /* ---------- viewer ---------- */
 const V=$('#viewer'); let cur, mode='film', size='wide';
 const KIT={id:'kit',kind:'A backpack you can open',url:'field-kit/index.html',framed:true,own:true,note:'A fictional designer and seven fictional projects. Drag to turn the bag.'};
-function view(c,m){cur=c;mode=m;size='wide';$('#v-title').textContent=c.kind;$('#v-tab').href=c.url;$('#v-note').textContent=c.note??'My independent concept. The live demo shows the company\'s real name.';show();V.showModal();films.forEach(f=>f[0].sync())}
+function view(c,m){hush();cur=c;mode=m;size='wide';$('#v-title').textContent=c.kind;$('#v-tab').href=c.url;$('#v-note').textContent=c.note??'My independent concept. The live demo shows the company\'s real name.';show();V.showModal();films.forEach(f=>f[0].sync())}
 function show(){
   const b=$('#v-body'); b.className=mode==='live'?size:'';
   $('#v-mode').hidden=!cur.framed; $('#v-size').hidden=mode!=='live'||cur===KIT;
@@ -502,7 +444,6 @@ function frame(t,once){
   if(!calm&&drawPins(t))more=true;
   if(hero||once){drawMachine(t);more||=run>=0} if(who||once){drawBig(t);more||=t<wave||t-hop<420} if(peek||once)drawCensored(t);
   if(!calm&&visible(gal)&&drawGallery(t))more=true;
-  if(!calm&&drawRigs(t))more=true;
   if(calm)return;
   if(more)raf||=requestAnimationFrame(frame);
   else if(!raf)nap=setTimeout(wake,hero||who||peek?90:1000);  // a slow tick for blinking and for eyes that follow you
